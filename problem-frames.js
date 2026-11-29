@@ -1,57 +1,21 @@
-window.problemFrameURLs = [
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82585ed8eae53b379479_2_00.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8258f2094eb23a38a991_2_01.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8258509e29f34ef30dfb_2_02.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8258e9731573a641516e_2_03.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825933e846e23b583d45_2_04.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259b4f6d005883f08e4_2_05.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82591a0f9d9c632218e3_2_06.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259c1eea5af07f021de_2_07.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825917fd42feec52b94a_2_08.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259a19716f48199699c_2_09.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825954f9656736c38ad9_2_10.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259ae8c81a490688907_2_11.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259fae7d56f2379963b_2_12.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259f50d04eab3d08a5d_2_13.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259f50d04eab3d08a4b_2_14.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259c950039fcdd6d6d4_2_15.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82592ec28736e619ddd8_2_16.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259252649e5eab614fd_2_17.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259968645fd9f167495_2_18.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259ee76a28b314dc3e5_2_19.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82597098a7afca14ae55_2_20.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259fd7b7753f37127e8_2_21.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259fc112b443ee5ad38_2_22.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259ae8c81a4906888f6_2_23.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82591199ab5fccb4d711_2_24.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825933e846e23b583d56_2_25.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259f2094eb23a38a9a2_2_26.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259cdd337debb9b95ae_2_27.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259fd7b7753f37127e5_2_28.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259a19716f481996999_2_29.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82591efce99d359a3e03_2_30.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259b4f6d005883f08f8_2_31.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82595ed8eae53b37948a_2_32.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82593715fdc430954625_2_33.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82591199ab5fccb4d722_2_34.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259b4f6d005883f090f_2_35.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259cdd337debb9b95bf_2_36.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825933e846e23b583d67_2_37.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82590ebe54f4c016a3ec_2_38.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82596db332cece2615b1_2_39.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259252649e5eab61518_2_40.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82595dddc8722438b226_2_41.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825917fd42feec52b95b_2_42.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82596db332cece2615ab_2_43.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825986e309da496cc5e0_2_44.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259fae7d56f23799894_2_45.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82597098a7afca14ae66_2_46.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825931ce4c749ad89943_2_47.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259f50d04eab3d08a70_2_48.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb825954f9656736c38d32_2_49.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82596db332cece2615bd_2_50.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82598cefba012e52cda2_2_51.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82591199ab5fccb4d733_2_52.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb8259f848f21b1b898540_2_53.avif",
-  "https://s3.amazonaws.com/webflow-prod-assets/6ac4f76204430eb900a80285/6acb82591a0f9d9c6322190c_2_54.avif"
-];
+(function () {
+  const base = "https://cdn.prod.website-files.com/6ac4f76204430eb900a80285/";
+
+  const ids = [
+    "6acb82585ed8eae53b379479", "6acb8258f2094eb23a38a991", "6acb8258509e29f34ef30dfb", "6acb8258e9731573a641516e", "6acb825933e846e23b583d45",
+    "6acb8259b4f6d005883f08e4", "6acb82591a0f9d9c632218e3", "6acb8259c1eea5af07f021de", "6acb825917fd42feec52b94a", "6acb8259a19716f48199699c",
+    "6acb825954f9656736c38ad9", "6acb8259ae8c81a490688907", "6acb8259fae7d56f2379963b", "6acb8259f50d04eab3d08a5d", "6acb8259f50d04eab3d08a4b",
+    "6acb8259c950039fcdd6d6d4", "6acb82592ec28736e619ddd8", "6acb8259252649e5eab614fd", "6acb8259968645fd9f167495", "6acb8259ee76a28b314dc3e5",
+    "6acb82597098a7afca14ae55", "6acb8259fd7b7753f37127e8", "6acb8259fc112b443ee5ad38", "6acb8259ae8c81a4906888f6", "6acb82591199ab5fccb4d711",
+    "6acb825933e846e23b583d56", "6acb8259f2094eb23a38a9a2", "6acb8259cdd337debb9b95ae", "6acb8259fd7b7753f37127e5", "6acb8259a19716f481996999",
+    "6acb82591efce99d359a3e03", "6acb8259b4f6d005883f08f8", "6acb82595ed8eae53b37948a", "6acb82593715fdc430954625", "6acb82591199ab5fccb4d722",
+    "6acb8259b4f6d005883f090f", "6acb8259cdd337debb9b95bf", "6acb825933e846e23b583d67", "6acb82590ebe54f4c016a3ec", "6acb82596db332cece2615b1",
+    "6acb8259252649e5eab61518", "6acb82595dddc8722438b226", "6acb825917fd42feec52b95b", "6acb82596db332cece2615ab", "6acb825986e309da496cc5e0",
+    "6acb8259fae7d56f23799894", "6acb82597098a7afca14ae66", "6acb825931ce4c749ad89943", "6acb8259f50d04eab3d08a70", "6acb825954f9656736c38d32",
+    "6acb82596db332cece2615bd", "6acb82598cefba012e52cda2", "6acb82591199ab5fccb4d733", "6acb8259f848f21b1b898540", "6acb82591a0f9d9c6322190c"
+  ];
+
+  window.problemFrameURLs = ids.map((id, index) =>
+    `${base}${id}_2_${String(index).padStart(2, "0")}.avif`
+  );
+})();
