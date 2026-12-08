@@ -43,6 +43,10 @@
         idleDelay: 180,
         alignedTolerance: 3,
         rearmDistance: 0.75
+
+        // First-visit hold durations (milliseconds)
+  ctaHoldDuration: 1000,
+  partnersHoldDuration: 1000
       };
 
       let idleTimer = null;
@@ -52,6 +56,21 @@
 
       let lastSnappedSection = null;
       let lastSnappedY = null;
+
+    // ==================================================
+// FIRST-VISIT HOLD — STATE
+// ==================================================
+
+const visitedSections = new Set();
+
+let isHolding = false;
+let holdTimer = null;
+let holdY = 0;
+let previousScrollY = window.scrollY;
+
+const firstVisitEnabled =
+  window.matchMedia('(max-width: 767px)').matches &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function clearTimer() {
         if (idleTimer !== null) {
@@ -71,6 +90,139 @@
         isAligning = false;
       }
 
+
+    // ==================================================
+// FIRST-VISIT HOLD — CONTROLLER
+// ==================================================
+
+function preventHoldScroll(event) {
+  if (!isHolding) return;
+
+  // Preserve pinch-to-zoom.
+  if (event.touches && event.touches.length > 1) return;
+
+  if (event.cancelable) {
+    event.preventDefault();
+  }
+}
+
+function releaseFirstVisitHold() {
+  if (!isHolding) return;
+
+  isHolding = false;
+
+  if (holdTimer !== null) {
+    clearTimeout(holdTimer);
+    holdTimer = null;
+  }
+
+  window.removeEventListener(
+    'touchmove',
+    preventHoldScroll
+  );
+
+  window.removeEventListener(
+    'wheel',
+    preventHoldScroll
+  );
+
+  previousScrollY = window.scrollY;
+
+  console.log('[Soft Align] First-visit hold released.');
+}
+
+function startFirstVisitHold(section, targetY) {
+  if (isHolding || visitedSections.has(section)) return;
+
+  cancelSnap();
+
+  visitedSections.add(section);
+
+  const duration = section.matches('.section_cta')
+    ? MOBILE.ctaHoldDuration
+    : MOBILE.partnersHoldDuration;
+
+  holdY = Math.max(
+    0,
+    Math.min(
+      targetY,
+      document.documentElement.scrollHeight -
+        window.innerHeight
+    )
+  );
+
+  isHolding = true;
+
+  lastSnappedSection = section;
+  lastSnappedY = holdY;
+
+  window.addEventListener(
+    'touchmove',
+    preventHoldScroll,
+    { passive: false }
+  );
+
+  window.addEventListener(
+    'wheel',
+    preventHoldScroll,
+    { passive: false }
+  );
+
+  window.scrollTo({
+    top: holdY,
+    left: 0,
+    behavior: 'instant'
+  });
+
+  console.log(
+    '[Soft Align] First-visit hold:',
+    section.matches('.section_cta') ? 'CTA' : 'Partners',
+    duration + 'ms'
+  );
+
+  holdTimer = setTimeout(
+    releaseFirstVisitHold,
+    duration
+  );
+}
+
+function checkFirstVisitHold(currentY, previousY) {
+  if (!firstVisitEnabled || isHolding) return false;
+
+  // Only trigger while scrolling downwards.
+  if (currentY <= previousY) return false;
+
+  let target = null;
+
+  for (const section of sections) {
+    if (visitedSections.has(section)) continue;
+
+    const rect = section.getBoundingClientRect();
+    const sectionY = currentY + rect.top;
+
+    // Detect crossing the section's top boundary,
+    // including during fast momentum scrolling.
+    if (
+      previousY <= sectionY &&
+      currentY >= sectionY
+    ) {
+      if (!target || sectionY < target.y) {
+        target = {
+          section,
+          y: sectionY
+        };
+      }
+    }
+  }
+
+  if (!target) return false;
+
+  startFirstVisitHold(target.section, target.y);
+
+  return true;
+}
+
+    
       function getTarget() {
         const vh = window.innerHeight;
         const maxDistance = vh * MOBILE.threshold;
@@ -163,35 +315,64 @@
       }
 
       function scheduleSnap() {
-        clearTimer();
+  clearTimer();
 
-        if (touchActive || isAligning) return;
+  if (touchActive || isAligning || isHolding) return;
 
-        idleTimer = setTimeout(
-          snapIfNeeded,
-          MOBILE.idleDelay
-        );
-      }
+  idleTimer = setTimeout(
+    snapIfNeeded,
+    MOBILE.idleDelay
+  );
+}
 
-      function onTouchStart() {
-        touchActive = true;
-        cancelSnap();
-      }
+function onTouchStart() {
+  touchActive = true;
 
-      function onTouchEnd(event) {
-        if (event.touches.length > 0) return;
+  if (isHolding) return;
 
-        touchActive = false;
-        scheduleSnap();
-      }
+  cancelSnap();
+}
 
-      function onScroll() {
-        if (touchActive || isAligning) return;
+function onTouchEnd(event) {
+  if (event.touches.length > 0) return;
 
-        // Momentum scrolling keeps postponing
-        // the snap until movement settles.
-        scheduleSnap();
-      }
+  touchActive = false;
+
+  if (isHolding) return;
+
+  scheduleSnap();
+}
+
+function onScroll() {
+  const currentY = window.scrollY;
+  const previousY = previousScrollY;
+
+  previousScrollY = currentY;
+
+  // Maintain alignment during the first-visit hold.
+  if (isHolding) {
+    if (Math.abs(currentY - holdY) > 1) {
+      window.scrollTo({
+        top: holdY,
+        left: 0,
+        behavior: 'instant'
+      });
+    }
+
+    return;
+  }
+
+  // Check first-visit entry before waiting
+  // for touch or momentum scrolling to finish.
+  if (checkFirstVisitHold(currentY, previousY)) {
+    return;
+  }
+
+  // ORIGINAL SOFT ALIGNMENT BEHAVIOUR
+  if (touchActive || isAligning) return;
+
+  scheduleSnap();
+}
 
       window.addEventListener(
         'touchstart',
@@ -218,14 +399,26 @@
       );
 
       window.addEventListener('resize', () => {
-        cancelSnap();
-        lastSnappedSection = null;
-        lastSnappedY = null;
-      });
+  cancelSnap();
+
+  lastSnappedSection = null;
+  lastSnappedY = null;
+
+  previousScrollY = window.scrollY;
+
+  if (isHolding) {
+    releaseFirstVisitHold();
+  }
+});
+
+window.addEventListener(
+  'pagehide',
+  releaseFirstVisitHold
+);
 
       console.log(
-        '[Soft Align] Mobile CTA + Partners snap ready.'
-      );
+  '[Soft Align] Mobile CTA + Partners snap and first-visit holds ready.'
+);
 
       return;
     }
