@@ -184,7 +184,30 @@
       section.visited = true;
       isHolding = true;
 
+      // Lock native scrolling before correcting alignment.
       lockScroll();
+
+      // Calculate the exact section position after locking.
+      const rect = section.element.getBoundingClientRect();
+
+      const targetY = Math.max(
+        0,
+        Math.min(
+          window.scrollY + rect.top,
+          document.documentElement.scrollHeight -
+            window.innerHeight
+        )
+      );
+
+      // Perform a single alignment correction.
+      // Do not repeatedly enforce the scroll position.
+      window.scrollTo({
+        top: targetY,
+        left: 0,
+        behavior: 'instant'
+      });
+
+      previousY = window.scrollY;
 
       console.log(
         '[First Visit Hold] Holding:',
@@ -199,30 +222,63 @@
     }
 
     // ==================================================
-    // FIRST-VISIT DETECTION
+    // FIRST-VISIT CROSSING DETECTION
     // ==================================================
 
     function onScroll() {
       const currentY = window.scrollY;
-      const scrollingDown = currentY > previousY;
+      const lastY = previousY;
 
       previousY = currentY;
 
-      if (isHolding || !scrollingDown) return;
+      if (isHolding) return;
+
+      // Only trigger during downward scrolling.
+      if (currentY <= lastY) return;
+
+      let target = null;
 
       for (const section of sections) {
         if (section.visited) continue;
 
         const rect = section.element.getBoundingClientRect();
+        const sectionY = currentY + rect.top;
 
-        // Wait until the section reaches viewport alignment.
-        if (
-          Math.abs(rect.top) <= CONFIG.alignmentTolerance
-        ) {
-          startHold(section);
-          break;
+        // Detect crossing the section's top boundary,
+        // even if a fast swipe skips exact alignment.
+        const crossedBoundary =
+          lastY <= sectionY &&
+          currentY >= sectionY;
+
+        // Also allow activation when already very close
+        // to alignment during downward movement.
+        const reachedAlignment =
+          Math.abs(rect.top) <= CONFIG.alignmentTolerance;
+
+        if (!crossedBoundary && !reachedAlignment) {
+          continue;
+        }
+
+        // If multiple sections are crossed in one event,
+        // prioritize the first section encountered.
+        if (!target || sectionY < target.y) {
+          target = {
+            section,
+            y: sectionY
+          };
         }
       }
+
+      if (!target) return;
+
+      console.log(
+        '[First Visit Hold] Section reached:',
+        target.section.selector,
+        '| Scroll delta:',
+        Math.round(currentY - lastY) + 'px'
+      );
+
+      startHold(target.section);
     }
 
     // ==================================================
@@ -246,7 +302,7 @@
     );
 
     console.log(
-      '[First Visit Hold] Mobile CTA + Partners ready.'
+      '[First Visit Hold] Mobile CTA + Partners ready. V2'
     );
   }
 
