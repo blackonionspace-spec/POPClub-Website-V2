@@ -42,7 +42,7 @@
         threshold: 0.60,
         idleDelay: 180,
         alignedTolerance: 3,
-        rearmDistance: 0.75
+        rearmDistance: 0.75,
 
         // First-visit hold durations (milliseconds)
   ctaHoldDuration: 1000,
