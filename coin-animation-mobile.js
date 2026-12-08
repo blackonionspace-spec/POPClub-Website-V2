@@ -598,7 +598,7 @@
 // at exactly 3 seconds into the intro.
 
 timeline.fromTo(
-  ".coin_heading, .coin_logo, .coin_qr",
+  ".coin_heading, .coin_header, .coin_qr",
   {
     opacity: 0
   },
